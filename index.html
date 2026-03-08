@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Анжелы — Special Edition ✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink: #ff9ff3;
+            --blue: #48dbfb;
+            --purple: #a29bfe;
+            --text: #2d3436;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #ffffff;
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 2s ease;
+        }
+
+        /* Экран 1: Тюльпан-бутон */
+        #intro {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .flower-bud {
+            font-size: 8rem;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 159, 243, 0.4));
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Основной контент (скрыт до клика) */
+        #main-wrapper {
+            display: none;
+            opacity: 0;
+            transition: 2s;
+        }
+
+        header {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        /* Аналитика */
+        .stat-bar { background: rgba(0,0,0,0.05); height: 12px; border-radius: 10px; margin: 15px 0 25px; overflow: hidden; }
+        .stat-fill { height: 100%; background: linear-gradient(90deg, var(--pink), var(--purple)); width: 0; transition: 3s ease; }
+
+        /* Красивый текст поздравления */
+        .congrats-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--pink), var(--purple));
+            color: white; border: none; padding: 18px 45px;
+            font-weight: bold; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(162, 155, 254, 0.3);
+            transition: 0.3s;
+        }
+
+        /* Фон со смешанными цветами */
+        .bg-mix {
+            background: linear-gradient(-45deg, #fceaff, #e8f3ff, #fff1eb, #e0f7fa) !important;
+            background-size: 400% 400% !important;
+            animation: gradientMove 15s ease infinite !important;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div id="intro" onclick="revealAll()">
+    <div class="flower-bud">🌷</div>
+    <h2 style="color: #b2bec3; font-weight: 300;">Для Анжелы...</h2>
+    <p style="color: #d1d1d1;">(Нажми, чтобы распустилось)</p>
+</div>
+
+<div id="main-wrapper">
+    <header>
+        <h1 class="animate__animated animate__zoomIn" style="font-size: 3.5rem; color: #6c5ce7; margin-bottom: 10px;">С 8 Марта! 🌸</h1>
+        <p class="animate__animated animate__fadeInUp">Самой яркой сестренке в мире</p>
+        <div style="font-size: 2rem; margin-top: 20px;">💐✨💎</div>
+    </header>
+
+    <section>
+        <div class="card">
+            <h2>📊 Твой праздничный анализ</h2>
+            <div style="text-align: left;">
+                <p>Уровень эстетики и стиля:</p>
+                <div class="stat-bar"><div class="stat-fill" data-width="100%"></div></div>
+                <p>Любовь к смешанным букетам:</p>
+                <div class="stat-bar"><div class="stat-fill" data-width="100%"></div></div>
+                <p>Весеннее настроение:</p>
+                <div class="stat-bar"><div class="stat-fill" data-width="95%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="card animate__animated animate__fadeIn">
+            <h2 style="color: #6c5ce7;">✨ Моё пожелание</h2>
+            <div class="congrats-text">
+                Анжела, пусть эта весна принесет тебе столько радости, сколько звезд на небе. <br><br>
+                Ты заслуживаешь самого прекрасного: тех самых смешанных цветов, о которых мечтаешь, искренних улыбок и моментов, от которых захватывает дух. <br><br>
+                Оставайся такой же неповторимой, стильной и доброй. Пусть каждый твой день будет маленьким праздником!
+            </div>
+        </div>
+    </section>
+
+    <section style="text-align: center;">
+        <div class="card">
+            <h2>🔮 Кнопка вдохновения</h2>
+            <p id="wish-text" style="font-size: 1.4rem; min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                Нажми, чтобы получить дозу весенней магии!
+            </p>
+            <button class="btn" onclick="generateWish()">Хочу ещё!</button>
+        </div>
+    </section>
+
+    <section style="text-align: center; padding-bottom: 100px;">
+        <div class="card" style="background: rgba(162, 155, 254, 0.1);">
+            <p style="font-size: 1.2rem; line-height: 1.8;">
+                Анжела, пусть этот сайт напоминает тебе о том, <br>
+                что ты заслуживаешь всего самого прекрасного. <br>
+                Оставайся такой же крутой сестренкой!
+            </p>
+            <h3 style="color: var(--purple);">Твой брат Максик ❤️</h3>
+        </div>
+    </section>
+</div>
+
+<script>
+    function revealAll() {
+        var duration = 5 * 1000;
+        var animationEnd = Date.now() + duration;
+        var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+        function randomInRange(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        var interval = setInterval(function() {
+            var timeLeft = animationEnd - Date.now();
+            if (timeLeft <= 0) return clearInterval(interval);
+            var particleCount = 50 * (timeLeft / duration);
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+        }, 250);
+
+        document.getElementById('intro').classList.add('hidden');
+        document.body.classList.add('bg-mix');
+        
+        const wrapper = document.getElementById('main-wrapper');
+        wrapper.style.display = 'block';
+        setTimeout(() => {
+            wrapper.style.opacity = '1';
+            document.querySelectorAll('.stat-fill').forEach(f => {
+                f.style.width = f.getAttribute('data-width');
+            });
+        }, 100);
+    }
+
+    const wishes = [
+        "Пусть в твоей душе всегда цветёт весна! 🌺",
+        "Ты — самое яркое украшение нашей семьи! ✨",
+        "Желаю бесконечного счастья и море цветов! 💐",
+        "Пусть каждый твой день будет похож на праздник! 🥂",
+        "Анжела, сияй ярче всех звезд! 💎",
+        "Желаю, чтобы все твои планы сбывались по щелчку! ⚡",
+        "Будь всегда на высоте и не переставай удивлять! 👑"
+    ];
+
+    function generateWish() {
+        const text = document.getElementById('wish-text');
+        text.className = 'animate__animated animate__fadeOutDown';
+        setTimeout(() => {
+            text.innerText = wishes[Math.floor(Math.random() * wishes.length)];
+            text.className = 'animate__animated animate__fadeInUp';
+            confetti({
+                particleCount: 40,
+                spread: 70,
+                origin: { y: 0.8 },
+                colors: ['#ff9ff3', '#a29bfe']
+            });
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
